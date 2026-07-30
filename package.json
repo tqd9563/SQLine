@@ -1,23 +1,47 @@
 {
   "name": "sqline",
   "displayName": "SQLine",
-  "description": "compress multi-line sql into one-line text",
+  "description": "Compress multi-line SQL into one-line text for HTTP request body",
+  "publisher": "yuiko",
+  "icon": "resource/icon-256-merged.png",
   "version": "0.0.1",
   "engines": {
-    "vscode": "^1.125.0"
+    "vscode": "^1.105.0"
   },
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "*"
+  ],
+  "repository": {
+      "type": "git",
+      "url": "https://github.com/tqd9563/SQLine"
+  },
   "main": "./out/extension.js",
+  "license": "MIT",
   "contributes": {
     "commands": [
       {
-        "command": "sqline.helloWorld",
-        "title": "Hello World"
+        "command": "sqline.compressSql",
+        "title": "SQLine: Compress SQL to One Line"
       }
-    ]
+    ],
+    "keybindings": [
+      {
+        "command": "sqline.compressSql",
+        "key": "ctrl+shift+l",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "sqline.compressSql",
+          "group": "SQLine@1"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
@@ -28,7 +52,7 @@
     "test": "vscode-test"
   },
   "devDependencies": {
-    "@types/vscode": "^1.125.0",
+    "@types/vscode": "^1.105.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "24.x",
     "typescript-eslint": "^8.61.1",
