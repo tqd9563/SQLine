@@ -4,7 +4,7 @@
   "description": "Compress multi-line SQL into one-line text for HTTP request body",
   "publisher": "yuiko",
   "icon": "resource/icon-256-merged.png",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
     "vscode": "^1.105.0"
   },
